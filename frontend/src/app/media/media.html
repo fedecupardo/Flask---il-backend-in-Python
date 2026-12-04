@@ -1,0 +1,34 @@
+<section>
+  <h1 class="page-heading">Calcolo della media</h1>
+  <p class="text-secondary">
+    Scrivi i voti separati da virgola. Il calcolo viene eseguito dal backend Flask.
+  </p>
+
+  <article class="card media-card">
+    <div class="card-body p-4">
+      <label for="voti" class="form-label fw-semibold">Voti</label>
+      <div class="input-group">
+        <input id="voti" class="form-control" type="text" #voti
+          placeholder="Esempio: 7, 8, 6.5"
+          (keyup.enter)="calcola(voti.value)">
+        <button class="btn btn-primary" type="button"
+          (click)="calcola(voti.value)" [disabled]="caricamento()">
+          {{ caricamento() ? 'Calcolo...' : 'Calcola' }}
+        </button>
+      </div>
+      <p class="form-text">Esempio richiesto dalla traccia: 7, 8, 6.5</p>
+
+      @if (errore(); as messaggio) {
+        <div class="alert alert-danger mt-3 mb-0" role="alert">{{ messaggio }}</div>
+      }
+
+      @if (risultato(); as dati) {
+        <div class="alert alert-success mt-3 mb-0" aria-live="polite">
+          <h2 class="h5">Risultato</h2>
+          <p class="mb-1">Media: <strong>{{ dati.media.toFixed(2) }}</strong></p>
+          <p class="mb-0">Numero di voti: <strong>{{ dati.quanti }}</strong></p>
+        </div>
+      }
+    </div>
+  </article>
+</section>

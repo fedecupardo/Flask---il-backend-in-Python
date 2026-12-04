@@ -1,3 +1,5 @@
+from datetime import datetime
+import math
 from pathlib import Path
 
 import pandas as pd
@@ -127,6 +129,78 @@ def elimina_studente(id_studente):
 
     studenti.remove(studente)
     return "", 204
+
+
+@app.get("/api/ora")
+def ora():
+    return jsonify({"ora": datetime.now().isoformat(timespec="seconds")})
+
+
+@app.get("/api/somma")
+def somma():
+    a = request.args.get("a", type=int)
+    b = request.args.get("b", type=int)
+    if a is None or b is None:
+        return jsonify({"errore": "servono i parametri a e b, entrambi interi"}), 400
+    return jsonify({"somma": a + b})
+
+
+@app.patch("/api/studenti/<int:id_studente>")
+def aggiorna_parziale_studente(id_studente):
+    studente = trova_studente(id_studente)
+    if studente is None:
+        abort(404)
+
+    dati = request.get_json(silent=True)
+    if not isinstance(dati, dict):
+        return jsonify({"errore": "il body deve essere un oggetto JSON"}), 400
+    if not dati:
+        return jsonify({"errore": "invia almeno uno tra nome e classe"}), 400
+    if any(campo not in ("nome", "classe") for campo in dati):
+        return jsonify({"errore": "sono ammessi soltanto i campi nome e classe"}), 400
+
+    if "nome" in dati:
+        nome = dati["nome"]
+        if not isinstance(nome, str) or not nome.strip():
+            return jsonify({"errore": "il campo 'nome' deve essere una stringa non vuota"}), 400
+        if len(nome.strip()) > 50:
+            return jsonify({"errore": "il nome non può superare i 50 caratteri"}), 400
+
+    if "classe" in dati:
+        classe = dati["classe"]
+        if not isinstance(classe, str) or not classe.strip():
+            return jsonify({"errore": "il campo 'classe' deve essere una stringa non vuota"}), 400
+
+    if "nome" in dati:
+        studente["nome"] = dati["nome"].strip()
+    if "classe" in dati:
+        studente["classe"] = dati["classe"].strip().upper()
+
+    return jsonify(studente)
+
+
+@app.post("/api/media")
+def calcola_media():
+    dati = request.get_json(silent=True)
+    if not isinstance(dati, dict):
+        return jsonify({"errore": "il body deve essere un oggetto JSON"}), 400
+
+    voti = dati.get("voti")
+    if not isinstance(voti, list) or len(voti) == 0:
+        return jsonify({"errore": "invia una lista di voti non vuota"}), 400
+
+    for voto in voti:
+        if (
+            isinstance(voto, bool)
+            or not isinstance(voto, (int, float))
+            or not math.isfinite(voto)
+        ):
+            return jsonify({"errore": "tutti i voti devono essere numeri validi"}), 400
+
+    return jsonify({
+        "media": round(sum(voti) / len(voti), 2),
+        "quanti": len(voti),
+    })
 
 
 @app.get("/api/dati")
