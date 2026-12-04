@@ -1,0 +1,18 @@
+
+.sort-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: inherit;
+}
+
+.sort-button:hover {
+  color: #b9defa;
+}
+
+.table thead th {
+  white-space: nowrap;
+}

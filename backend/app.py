@@ -1,3 +1,6 @@
+from pathlib import Path
+
+import pandas as pd
 from flask import Flask, abort, jsonify, request
 from flask_cors import CORS
 
@@ -6,6 +9,8 @@ app = Flask(__name__)
 # Per il laboratorio locale. In produzione limitare le origini:
 # CORS(app, origins=["https://indirizzo-del-frontend.example"])
 CORS(app)
+
+FILE_CSV = Path(__file__).parent / 'dati.csv'
 
 # Archivio dimostrativo in memoria: viene azzerato al riavvio del server.
 studenti = [
@@ -122,6 +127,32 @@ def elimina_studente(id_studente):
 
     studenti.remove(studente)
     return "", 204
+
+
+@app.get("/api/dati")
+def dati():
+    """Restituisce le città del CSV, con ordinamento opzionale."""
+    df = pd.read_csv(FILE_CSV).fillna("")
+    ordina = request.args.get("ordina")
+    verso = request.args.get("verso", "asc").lower()
+
+    if verso not in ("asc", "desc"):
+        return jsonify({"errore": "il parametro 'verso' deve essere asc oppure desc"}), 400
+
+    if ordina:
+        if ordina not in df.columns:
+            return jsonify({"errore": "colonna di ordinamento non valida"}), 400
+        df = df.sort_values(ordina, ascending=(verso != "desc"))
+
+    return jsonify(df.to_dict(orient="records"))
+
+
+@app.get("/api/regioni")
+def regioni():
+    """Restituisce la popolazione totale per ciascuna regione."""
+    df = pd.read_csv(FILE_CSV).fillna("")
+    totali = df.groupby("regione", as_index=False)["popolazione"].sum()
+    return jsonify(totali.to_dict(orient="records"))
 
 
 @app.errorhandler(404)
