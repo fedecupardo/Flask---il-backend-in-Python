@@ -1,0 +1,67 @@
+<section>
+  <h1 class="page-heading">Profilo</h1>
+  <p class="text-secondary">Questa pagina riceve i dati dal backend Python tramite una richiesta HTTP.</p>
+
+  @if (errore(); as messaggio) {
+    <div class="alert alert-danger" role="alert">{{ messaggio }}</div>
+  }
+
+  @if (caricamento()) {
+    <div class="loading-area" role="status" aria-live="polite">
+      <div class="spinner-border text-primary" aria-hidden="true"></div>
+      <span>Attendo i dati dal server...</span>
+    </div>
+  }
+
+  @if (profilo(); as p) {
+    <article class="card profile-card mb-4">
+      <div class="card-body p-4">
+        <span class="badge text-bg-info mb-3">Dati dal backend Flask</span>
+        <h2 class="h3 card-title">{{ p.nome }}</h2>
+        <p class="fs-5">{{ p.ruolo }}</p>
+        <h3 class="h6 text-secondary">Linguaggi</h3>
+        <div class="d-flex flex-wrap gap-2">
+          @for (linguaggio of p.linguaggi; track linguaggio) {
+            <span class="badge rounded-pill text-bg-light border text-dark">{{ linguaggio }}</span>
+          }
+        </div>
+      </div>
+    </article>
+  }
+
+  <button class="btn btn-outline-primary mb-4" type="button" (click)="carica()" [disabled]="caricamento()">
+    Ricarica profilo
+  </button>
+</section>
+
+<section class="card mb-4">
+  <div class="card-body p-4">
+    <h2 class="h5">Saluto personalizzato</h2>
+    <p class="text-secondary">Il nome viene passato come parametro del percorso URL.</p>
+    <div class="input-group">
+      <input class="form-control" #nome type="text" placeholder="Scrivi il tuo nome"
+        (keyup.enter)="saluta(nome.value)" aria-label="Il tuo nome">
+      <button class="btn btn-primary" type="button" (click)="saluta(nome.value)">Saluta</button>
+    </div>
+    @if (saluto()) {
+      <p class="fs-5 mt-3 mb-0" aria-live="polite">{{ saluto() }}</p>
+    }
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-body p-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div>
+        <h2 class="h5 mb-1">Ora del server</h2>
+        <p class="text-secondary mb-0">L'orario è generato da Python sul backend.</p>
+      </div>
+      <button class="btn btn-outline-primary" type="button" (click)="caricaOra()" [disabled]="caricamentoOra()">
+        {{ caricamentoOra() ? 'Caricamento...' : 'Che ore sono sul server?' }}
+      </button>
+    </div>
+    @if (ora()) {
+      <p class="fs-5 mt-3 mb-0"><strong>{{ ora() }}</strong></p>
+    }
+  </div>
+</section>

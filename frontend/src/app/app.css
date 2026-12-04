@@ -1,0 +1,13 @@
+
+.navbar-brand {
+  letter-spacing: 0.02em;
+}
+
+.nav-link {
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link.active {
+  color: #fff;
+  border-bottom-color: #82c7ff;
+}

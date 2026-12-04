@@ -1,0 +1,24 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark shadow-sm" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" routerLink="/profilo">Flask + Angular</a>
+    <ul class="navbar-nav flex-row gap-2 gap-md-3">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/profilo" routerLinkActive="active" ariaCurrentWhenActive="page">Profilo</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/citta" routerLinkActive="active" ariaCurrentWhenActive="page">Città</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/media" routerLinkActive="active" ariaCurrentWhenActive="page">Media</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container py-4 py-md-5">
+  <router-outlet />
+</main>
+
+<footer class="container pb-4 text-center small text-secondary">
+  Laboratorio Modulo 04 · Flask, API REST e Angular
+</footer>

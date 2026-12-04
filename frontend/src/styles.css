@@ -1,0 +1,38 @@
+html {
+  min-width: 320px;
+  background: #f4f7fa;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #f4f7fa;
+  color: #17283b;
+}
+
+main.container {
+  max-width: 1080px;
+}
+
+.page-heading {
+  margin-bottom: 0.6rem;
+  color: #173d63;
+  font-weight: 700;
+}
+
+.card {
+  border: 1px solid #dce4ec;
+  border-radius: 0.85rem;
+  box-shadow: 0 0.25rem 1rem rgba(19, 47, 76, 0.06);
+}
+
+.loading-area {
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.muted-label {
+  color: #63758a;
+}
